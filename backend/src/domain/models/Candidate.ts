@@ -25,9 +25,20 @@ export class Candidate {
         this.email = data.email;
         this.phone = data.phone;
         this.address = data.address;
-        this.educations = data.educations || [];
-        this.workExperiences = data.workExperiences || [];
+        // Convert educations to Education instances if they're plain objects
+        this.educations = data.educations
+            ? data.educations.map((edu: any) => edu instanceof Education ? edu : new Education(edu))
+            : [];
+        // Convert workExperiences to WorkExperience instances if they're plain objects
+        this.workExperiences = data.workExperiences
+            ? data.workExperiences.map((exp: any) => exp instanceof WorkExperience ? exp : new WorkExperience(exp))
+            : [];
+        // Handle resumes array or cv object
         this.resumes = data.resumes || [];
+        // If cv object is provided, convert it to Resume instance
+        if (data.cv && Object.keys(data.cv).length > 0) {
+            this.resumes.push(new Resume(data.cv));
+        }
         this.applications = data.applications || [];
     }
 
@@ -47,8 +58,8 @@ export class Candidate {
                 create: this.educations.map(edu => ({
                     institution: edu.institution,
                     title: edu.title,
-                    startDate: edu.startDate,
-                    endDate: edu.endDate
+                    startDate: edu.startDate.toISOString(),
+                    endDate: edu.endDate ? edu.endDate.toISOString() : undefined
                 }))
             };
         }
@@ -60,8 +71,8 @@ export class Candidate {
                     company: exp.company,
                     position: exp.position,
                     description: exp.description,
-                    startDate: exp.startDate,
-                    endDate: exp.endDate
+                    startDate: exp.startDate.toISOString(),
+                    endDate: exp.endDate ? exp.endDate.toISOString() : undefined
                 }))
             };
         }
@@ -71,7 +82,8 @@ export class Candidate {
             candidateData.resumes = {
                 create: this.resumes.map(resume => ({
                     filePath: resume.filePath,
-                    fileType: resume.fileType
+                    fileType: resume.fileType,
+                    uploadDate: resume.uploadDate.toISOString()
                 }))
             };
         }

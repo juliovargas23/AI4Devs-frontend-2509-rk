@@ -1,0 +1,51 @@
+.column {
+  background: #f8f9fa;
+  border-radius: 16px;
+  padding: 12px;
+  border: 1px solid #e9ecef;
+  min-width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+}
+
+.title {
+  font-weight: 700;
+  color: #212529;
+}
+
+.counter {
+  background: #0d6efd;
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.droppableArea {
+  min-height: 120px;
+}
+
+.emptyState {
+  color: #adb5bd;
+  text-align: center;
+  padding: 20px 10px;
+  border: 1px dashed #ced4da;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.isOver {
+  border: 2px dashed #0d6efd;
+  background: rgba(13, 110, 253, 0.06);
+  transition: background-color 0.2s ease;
+}

@@ -14,36 +14,11 @@ export const addCandidate = async (candidateData: any) => {
 
     const candidate = new Candidate(candidateData); // Crear una instancia del modelo Candidate
     try {
-        const savedCandidate = await candidate.save(); // Guardar el candidato en la base de datos
-        const candidateId = savedCandidate.id; // Obtener el ID del candidato guardado
+        const savedCandidate = await candidate.save(); // Guardar el candidato en la base de datos (incluyendo educations y workExperiences via nested create)
 
-        // Guardar la educación del candidato
-        if (candidateData.educations) {
-            for (const education of candidateData.educations) {
-                const educationModel = new Education(education);
-                educationModel.candidateId = candidateId;
-                await educationModel.save();
-                candidate.educations.push(educationModel);
-            }
-        }
+        // Note: educations and workExperiences are already saved via Prisma's nested create in candidate.save()
+        // No need to save them again here
 
-        // Guardar la experiencia laboral del candidato
-        if (candidateData.workExperiences) {
-            for (const experience of candidateData.workExperiences) {
-                const experienceModel = new WorkExperience(experience);
-                experienceModel.candidateId = candidateId;
-                await experienceModel.save();
-                candidate.workExperiences.push(experienceModel);
-            }
-        }
-
-        // Guardar los archivos de CV
-        if (candidateData.cv && Object.keys(candidateData.cv).length > 0) {
-            const resumeModel = new Resume(candidateData.cv);
-            resumeModel.candidateId = candidateId;
-            await resumeModel.save();
-            candidate.resumes.push(resumeModel);
-        }
         return savedCandidate;
     } catch (error: any) {
         if (error.code === 'P2002') {

@@ -1,0 +1,32 @@
+.card {
+  background: #ffffff;
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  padding: 14px 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  cursor: grab;
+  will-change: transform, box-shadow;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+.dragging {
+  transform: scale(1.02);
+  box-shadow: 0 12px 28px rgba(13, 110, 253, 0.16);
+  cursor: grabbing;
+}
+
+.name {
+  font-weight: 600;
+  color: #212529;
+}
+
+.step {
+  font-size: 0.85rem;
+  color: #6c757d;
+}

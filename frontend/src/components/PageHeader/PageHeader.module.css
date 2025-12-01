@@ -1,0 +1,39 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 16px 20px;
+  border: 1px solid #e9ecef;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.6rem;
+  color: #0d6efd;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  color: #6c757d;
+}
+
+.backButton {
+  background: #e9f2ff;
+  border: 1px solid #cfe2ff;
+  border-radius: 12px;
+  padding: 8px 12px;
+  cursor: pointer;
+  color: #0d6efd;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.backButton:hover {
+  background: #d0e4ff;
+  transform: translateY(-1px);
+}
+
+.backButton:active {
+  transform: translateY(0);
+}

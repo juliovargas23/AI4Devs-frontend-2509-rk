@@ -1,0 +1,23 @@
+.board {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  overflow-x: auto;
+  padding: 12px 4px;
+}
+
+.board::-webkit-scrollbar {
+  height: 8px;
+}
+
+.board::-webkit-scrollbar-thumb {
+  background-color: #ced4da;
+  border-radius: 999px;
+}
+
+@media (max-width: 767px) {
+  .board {
+    flex-direction: column;
+    overflow-x: visible;
+  }
+}
